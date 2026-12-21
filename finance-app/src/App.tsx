@@ -1,14 +1,15 @@
 import { useState } from 'react';
+import CompanyChartDashboard from './components/CompanyChartDashboard.tsx';
 import CurrentDayDashboard from './components/CurrentDayDashboard.tsx';
 import DataSourceProvider from './context/DataSourceProvider.tsx';
 import DashboardShell from './components/DashboardShell.tsx';
 import Last7DaysDashboard from './components/Last7DaysDashboard.tsx';
 import LastQuarterDashboard from './components/LastQuarterDashboard.tsx';
-import type { DateRangeKey } from './types/market.ts';
+import type { DashboardViewKey } from './types/market.ts';
 import './styles/dashboard.css';
 
 export default function App() {
-  const [activeRange, setActiveRange] = useState<DateRangeKey>('current-day');
+  const [activeRange, setActiveRange] = useState<DashboardViewKey>('current-day');
 
   return (
     <DataSourceProvider>
@@ -16,6 +17,7 @@ export default function App() {
         {activeRange === 'current-day' && <CurrentDayDashboard />}
         {activeRange === 'last-7-days' && <Last7DaysDashboard />}
         {activeRange === 'last-quarter' && <LastQuarterDashboard />}
+        {activeRange === 'company-chart' && <CompanyChartDashboard />}
       </DashboardShell>
     </DataSourceProvider>
   );

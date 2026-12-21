@@ -6,6 +6,9 @@
 /** Identifier for a supported dashboard time window. */
 export type DateRangeKey = 'current-day' | 'last-7-days' | 'last-quarter';
 
+/** Identifier for a top-level dashboard view: a date-range dashboard or the single-company chart. */
+export type DashboardViewKey = DateRangeKey | 'company-chart';
+
 /** A supported dashboard time window. */
 export interface DateRange {
   key: DateRangeKey;
