@@ -11,10 +11,17 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
-    name: Install, lint, test, build
+    name: Install, lint, typecheck, test, build
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: finance-app
 
     steps:
       - name: Checkout repository
@@ -23,20 +30,26 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # Active LTS that satisfies finance-app engines (>=22.12.0) and its
+          # dependency requirements (vite, vitest, eslint, jsdom).
+          node-version: 22
           cache: npm
+          cache-dependency-path: finance-app/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Lint
-        run: npm run lint --if-present
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
 
       - name: Test
-        run: npm test --if-present -- --runInBand
+        run: npm test
 
       - name: Build
-        run: npm run build --if-present
+        run: npm run build
 
   bob-feature-flow:
     name: Bob-assisted feature workflow guidance
@@ -54,4 +67,3 @@ jobs:
           echo "4. Bob runs tests and build commands."
           echo "5. Bob pushes updates back to the branch for review."
           echo "6. A maintainer or external automation merges/closes the PR."
-
