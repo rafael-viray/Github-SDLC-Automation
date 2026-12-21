@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
-import type { DateRangeKey } from '../types/market.ts';
+import type { DashboardViewKey } from '../types/market.ts';
 import DataSourceBanner from './DataSourceBanner.tsx';
 
 interface DashboardShellProps {
   /** Active view label, e.g. "Current Day". */
   viewLabel?: string;
-  activeRange?: DateRangeKey;
-  onRangeChange?: (range: DateRangeKey) => void;
+  activeRange?: DashboardViewKey;
+  onRangeChange?: (range: DashboardViewKey) => void;
   children: ReactNode;
 }
 
@@ -48,6 +48,14 @@ export default function DashboardShell({
                 aria-current={activeRange === 'last-quarter' ? 'page' : undefined}
               >
                 Last Quarter
+              </button>
+              <button
+                type="button"
+                className={`app__nav-button${activeRange === 'company-chart' ? ' app__nav-button--active' : ''}`}
+                onClick={() => onRangeChange('company-chart')}
+                aria-current={activeRange === 'company-chart' ? 'page' : undefined}
+              >
+                Company Chart
               </button>
             </nav>
           ) : (
